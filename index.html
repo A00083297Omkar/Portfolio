@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<!--
+  Omkar Ravsaheb Kumbharde - Portfolio (Home page)
+  Web & User Interface Design Assignment 2026
+  Layout: CSS Grid (no framework, no template).
+  AI-assisted (prompts listed in the report).
+-->
+<html lang="en" class="no-js">
+
+<head>
+    <meta charset="UTF-8">
+    <script>document.documentElement.classList.remove("no-js");</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Portfolio and online CV of Omkar Ravsaheb Kumbharde - Civil Engineering graduate and MSc Geographic Information Science student at TU Dublin.">
+    <title>Omkar Ravsaheb Kumbharde | Portfolio</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23142C4C'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EOK%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- ===== Website Header ===== -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="#home" class="logo">OMKAR KUMBHARDE</a>
+
+            <!-- Hamburger button: only visible on mobile (see js/main.js) -->
+            <button class="nav-toggle" type="button"
+                    aria-controls="site-nav" aria-expanded="false">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="visually-hidden">Menu</span>
+            </button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#cv">CV</a></li>
+                    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- ===== Main Website Content ===== -->
+    <main id="main">
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <p class="subtitle">Civil Engineering &bull; Geospatial Technology</p>
+
+                    <h1>Hello, I'm Omkar Ravsaheb Kumbharde</h1>
+
+                    <p class="hero-role">
+                        Civil Engineering Graduate |
+                        MSc Geographic Information Science Student
+                    </p>
+
+                    <p>
+                        A portfolio of my academic engineering, GIS,
+                        research and BIM work.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn">View Projects</a>
+                        <a href="cv/Omkar_CV.pdf" class="btn btn-outline" download>Download CV</a>
+                    </div>
+                </div>
+
+                <img src="images/profile.png"
+                     alt="Portrait of Omkar Kumbharde"
+                     class="profile-photo"
+                     width="280" height="350">
+
+            </div>
+        </section>
+
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2>About Me</h2>
+
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>
+                            I am a Civil Engineering graduate currently pursuing
+                            a Master of Science in Geographic Information Science
+                            (NFQ Level 9) at Technological University Dublin, Ireland.
+                        </p>
+                        <p>
+                            Through my academic projects and research, I have
+                            worked on topics including urban transport analysis
+                            in Dublin, wastewater treatment research
+                            and BIM-related modelling coursework.
+                        </p>
+                        <p>
+                            Before moving to Ireland, I gained around two years of
+                            industry experience in India. This includes 1.5 years as a
+                            Site &amp; QA Engineer with Trimurti Developers and Builders
+                            in Nashik, working on site and in the office on road and
+                            building contracts for NHAI and the Maharashtra PWD, and a six-month
+                            construction-site internship in Pune.
+                        </p>
+                        <p>
+                            I am interested in graduate civil engineering and
+                            design-support opportunities across infrastructure,
+                            energy, renewables and data-centre projects.
+                        </p>
+                    </div>
+
+                    <!-- Quick facts: small chunks of information (Miller's chunking) -->
+                    <dl class="quick-facts">
+                        <div>
+                            <dt>Based in</dt>
+                            <dd>Dublin, Ireland</dd>
+                        </div>
+                        <div>
+                            <dt>Studying</dt>
+                            <dd>MSc GIS, TU Dublin (2027)</dd>
+                        </div>
+                        <div>
+                            <dt>Experience</dt>
+                            <dd>~2 years in India (roads &amp; buildings)</dd>
+                        </div>
+                        <div>
+                            <dt>Languages</dt>
+                            <dd>English, Hindi, Marathi</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Education Section -->
+        <section id="education" class="section section-alt">
+            <div class="container">
+                <h2>Education</h2>
+
+                <ol class="timeline">
+                    <li class="timeline-item">
+                        <article class="card">
+                            <p class="card-date"><time datetime="2026">2026</time> &ndash; Present (expected 2027)</p>
+                            <h3>MSc Geographic Information Science (NFQ Level 9)</h3>
+                            <p class="card-org">Technological University Dublin, Ireland</p>
+                        </article>
+                    </li>
+                    <li class="timeline-item">
+                        <article class="card">
+                            <p class="card-date"><time datetime="2022">2022</time> &ndash; <time datetime="2025">2025</time></p>
+                            <h3>Bachelor of Engineering &ndash; Civil Engineering</h3>
+                            <p class="card-org">Indira College of Engineering and Management, Pune</p>
+                            <p>Savitribai Phule Pune University</p>
+                        </article>
+                    </li>
+                    <li class="timeline-item">
+                        <article class="card">
+                            <p class="card-date"><time datetime="2019">2019</time> &ndash; <time datetime="2022">2022</time></p>
+                            <h3>Diploma &ndash; Civil Engineering</h3>
+                            <p class="card-org">Dr. D. Y. Patil Pratishthan's Y. B. Patil Polytechnic, Pune</p>
+                            <p>Maharashtra State Board of Technical Education</p>
+                        </article>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+
+        <!-- Work Experience Section -->
+        <section id="experience" class="section">
+            <div class="container">
+                <h2>Work Experience</h2>
+
+                <div class="experience-list">
+
+                <article class="card card-wide">
+                    <p class="card-date">
+                        <time datetime="2024-12">Dec 2024</time> &ndash; <time datetime="2026-05">May 2026</time> &bull; 1 year 6 months
+                    </p>
+                    <h3>Site &amp; QA Engineer</h3>
+                    <p class="card-org">Trimurti Developers and Builders &bull; Nashik, India</p>
+                    <p>
+                        Contractor and civil engineering consultancy delivering
+                        government road and building contracts for the National
+                        Highways Authority of India (NHAI) and the Maharashtra
+                        Public Works Department (PWD). I worked
+                        both on site and in the office.
+                    </p>
+                    <ul class="tick-list">
+                        <li>Monitored construction progress and coordinated day-to-day site activities on NHAI and Maharashtra PWD road and building works.</li>
+                        <li>Took site measurements, prepared quantity calculations and verified completed works against drawings and specifications.</li>
+                        <li>Supported site inspections and quality checks against project specifications and contract requirements.</li>
+                        <li>Prepared and updated engineering drawings in AutoCAD, and prepared estimates and project records in Microsoft Excel.</li>
+                        <li>Maintained site records, progress updates and technical documentation, and coordinated with site teams and project stakeholders.</li>
+                    </ul>
+                </article>
+
+                <article class="card card-wide">
+                    <p class="card-date">
+                        <time datetime="2023-01">Jan 2023</time> &ndash; <time datetime="2023-07">Jul 2023</time>
+                    </p>
+                    <h3>Site Engineering Intern</h3>
+                    <p class="card-org">Laxmi Developers Pvt. Ltd. &bull; Pune, India</p>
+                    <ul class="tick-list">
+                        <li>Supported day-to-day site supervision and coordination across active building-construction activities.</li>
+                        <li>Recorded site measurements and assisted with routine quality inspections to check work accuracy against site requirements.</li>
+                        <li>Gained practical exposure to plastering, plumbing and finishing works, building an understanding of construction sequencing and coordination across trades.</li>
+                        <li>Worked with site team members to complete assigned activities in line with instructions and site requirements.</li>
+                    </ul>
+                </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <h2>Technical Skills</h2>
+
+                <div class="card-grid">
+
+                    <article class="card">
+                        <h3>GIS &amp; Geospatial Technology</h3>
+                        <ul>
+                            <li>ArcGIS Pro</li>
+                            <li>ArcGIS Survey123</li>
+                            <li>ArcGIS StoryMaps</li>
+                            <li>ModelBuilder (geoprocessing automation)</li>
+                            <li>Multi-criteria suitability and raster analysis</li>
+                            <li>Spatial Data Analysis</li>
+                            <li>Cartography and Map Design</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <h3>BIM &amp; Design Software</h3>
+                        <ul>
+                            <li>AutoCAD</li>
+                            <li>Autodesk Revit (architectural and structural)</li>
+                            <li>Navisworks</li>
+                            <li>Autodesk Construction Cloud</li>
+                            <li>Autodesk ReCap Pro</li>
+                            <li>Dynamo, DiRoots and pyRevit</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <h3>Civil Engineering &amp; Research</h3>
+                        <ul>
+                            <li>Structural and Construction Fundamentals</li>
+                            <li>Infrastructure Planning</li>
+                            <li>Environmental Engineering</li>
+                            <li>Surveying and Geomatics</li>
+                            <li>Transportation Engineering</li>
+                            <li>Water Supply and Wastewater Engineering</li>
+                            <li>Quantity Surveying and Estimation</li>
+                            <li>Technical Research and Documentation</li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <h3>Programming &amp; Data Management</h3>
+                        <ul>
+                            <li>SQL and PostgreSQL</li>
+                            <li>Python (fundamentals)</li>
+                            <li>HTML5 and CSS3 (currently learning)</li>
+                            <li>Microsoft Excel, Word and PowerPoint</li>
+                        </ul>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Selected Projects Section -->
+        <section id="projects" class="section">
+            <div class="container">
+                <h2>Selected Projects</h2>
+                <p class="section-intro">
+                    A selection of my academic, research and technical projects.
+                    Use the buttons to filter by category.
+                </p>
+
+                <!-- Filter buttons (see js/main.js) -->
+                <div class="filter-bar" role="group" aria-label="Filter projects">
+                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter="gis" aria-pressed="false">GIS</button>
+                    <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Research</button>
+                    <button type="button" class="filter-btn" data-filter="bim" aria-pressed="false">BIM</button>
+                </div>
+
+                <div class="card-grid projects-grid">
+
+                    <!-- Project 1: GIS - Wind farm suitability, County Kerry -->
+                    <article class="card project-card project-featured" data-category="gis">
+                        <p class="project-type">GIS &amp; Multi-Criteria Analysis</p>
+                        <h3>Wind Farm Site Suitability Analysis for County Kerry</h3>
+                        <p class="project-meta">MSc coursework &bull; Geographic Information Science 1 &bull; December 2026</p>
+                        <p>
+                            A multi-criteria GIS assessment for a (fictional) renewable
+                            energy developer, ranking County Kerry into five classes to
+                            show where onshore wind farm development is most feasible.
+                        </p>
+                        <ul class="project-highlights">
+                            <li>Five factors scored 1&ndash;5 on a common 30 m grid in Irish Transverse Mercator: slope, wind speed at 100 m, CORINE 2024 land use, road access and distance from built-up areas.</li>
+                            <li>Protected areas (SAC, SPA and NHA) excluded as a constraint, removing about a third of the county.</li>
+                            <li>The whole workflow is automated in a 52-step ModelBuilder model, verified cell by cell against a separately scripted version.</li>
+                            <li>Result: 8,648 ha ranked <strong>Very high</strong>, mainly on the western Dingle peninsula, in north Kerry and on the Iveragh coast.</li>
+                        </ul>
+
+                        <!-- Map gallery: click any map to enlarge, then use the arrows to move between maps -->
+                        <div class="map-gallery">
+                            <figure class="gallery-main">
+                                <button type="button" class="lightbox-trigger" data-gallery="kerry"
+                                        data-full="images/Final_7_-_Ranked_suitability.png"
+                                        data-caption="Ranked wind farm suitability, County Kerry (final result, protected areas excluded).">
+                                    <img src="images/Final_7_-_Ranked_suitability.png"
+                                         alt="Map of County Kerry ranked from very low to very high wind farm suitability, with protected areas shown in grey"
+                                         width="909" height="1286" loading="lazy" decoding="async">
+                                </button>
+                                <figcaption>Final ranked suitability</figcaption>
+                            </figure>
+                            <figure>
+                                <button type="button" class="lightbox-trigger" data-gallery="kerry"
+                                        data-full="images/Final_1_-_Slope.png"
+                                        data-caption="Factor 1: slope suitability (0-3 degrees scores highest).">
+                                    <img src="images/Final_1_-_Slope.png" alt="Slope suitability map of County Kerry"
+                                         width="909" height="1286" loading="lazy" decoding="async">
+                                </button>
+                                <figcaption>Slope</figcaption>
+                            </figure>
+                            <figure>
+                                <button type="button" class="lightbox-trigger" data-gallery="kerry"
+                                        data-full="images/Final_2_-_Wind_speed.png"
+                                        data-caption="Factor 2: wind speed suitability at 100 m (SEAI Wind Atlas).">
+                                    <img src="images/Final_2_-_Wind_speed.png" alt="Wind speed suitability at 100 metres map of County Kerry"
+                                         width="909" height="1286" loading="lazy" decoding="async">
+                                </button>
+                                <figcaption>Wind speed at 100 m</figcaption>
+                            </figure>
+                            <figure>
+                                <button type="button" class="lightbox-trigger" data-gallery="kerry"
+                                        data-full="images/Final_3_-_Land_use.png"
+                                        data-caption="Factor 3: CORINE 2024 land-use suitability (pasture and arable land score highest).">
+                                    <img src="images/Final_3_-_Land_use.png" alt="CORINE 2024 land-use suitability map of County Kerry"
+                                         width="909" height="1286" loading="lazy" decoding="async">
+                                </button>
+                                <figcaption>Land use (CORINE 2024)</figcaption>
+                            </figure>
+                            <figure>
+                                <button type="button" class="lightbox-trigger" data-gallery="kerry"
+                                        data-full="images/Final_4_-_Road_access.png"
+                                        data-caption="Factor 4: road access suitability (land nearer to roads scores higher).">
+                                    <img src="images/Final_4_-_Road_access.png" alt="Road access suitability map of County Kerry"
+                                         width="909" height="1286" loading="lazy" decoding="async">
+                                </button>
+                                <figcaption>Road access</figcaption>
+                            </figure>
+                            <figure>
+                                <button type="button" class="lightbox-trigger" data-gallery="kerry"
+                                        data-full="images/Final_5_-_Settlement_distance.png"
+                                        data-caption="Factor 5: distance from built-up areas (land further from towns scores higher).">
+                                    <img src="images/Final_5_-_Settlement_distance.png" alt="Distance from built-up areas suitability map of County Kerry"
+                                         width="909" height="1286" loading="lazy" decoding="async">
+                                </button>
+                                <figcaption>Distance from built-up areas</figcaption>
+                            </figure>
+                            <figure>
+                                <button type="button" class="lightbox-trigger" data-gallery="kerry"
+                                        data-full="images/Final_6_-_Protected-area_constraint.png"
+                                        data-caption="Constraint: protected areas (SAC, SPA and NHA) excluded from the analysis.">
+                                    <img src="images/Final_6_-_Protected-area_constraint.png" alt="Map of protected areas excluded in County Kerry"
+                                         width="909" height="1286" loading="lazy" decoding="async">
+                                </button>
+                                <figcaption>Protected areas (constraint)</figcaption>
+                            </figure>
+                        </div>
+
+                        <p class="project-tools">Tools: ArcGIS Pro, ModelBuilder, raster analysis, ArcGIS StoryMaps</p>
+                        <div class="project-links">
+                            <a href="https://storymaps.arcgis.com/stories/531091e61f9a4864858a4ad47e9c33f6"
+                               class="btn btn-small" target="_blank" rel="noopener">View StoryMap</a>
+                            <a href="GIS%20project%20reports/Assignment2_WindFarm_Kerry_Final_Report.pdf"
+                               class="btn btn-small btn-outline" target="_blank" rel="noopener">Read the report (PDF)</a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: GIS - SDG 11 -->
+                    <article class="card project-card project-featured" data-category="gis">
+                        <p class="project-type">GIS &amp; Geospatial Analysis</p>
+                        <h3>SDG 11: Public Transport Accessibility in Dublin</h3>
+                        <p class="project-meta">MSc coursework &bull; Geographic Information Science 1 &bull; October 2026</p>
+                        <p>
+                            MSc coursework on the importance of geospatial information for
+                            monitoring progress towards Sustainable Development Goal 11
+                            (Sustainable Cities and Communities) at a local level, focusing
+                            on indicator 11.2.1: access to public transport. The maps use
+                            public-transport stop and route data with Census 2022 population
+                            statistics for Dublin City.
+                        </p>
+
+                        <div class="figure-grid">
+                            <figure>
+                                <button type="button" class="lightbox-trigger" data-gallery="sdg11"
+                                        data-full="images/public-transport.png"
+                                        data-caption="Public transport accessibility in Dublin City: bus stops and Luas Red and Green line stops.">
+                                    <img src="images/public-transport.png"
+                                         alt="Map of Dublin City showing bus stops and Luas Red and Green line stops"
+                                         width="3508" height="2480" loading="lazy" decoding="async">
+                                </button>
+                                <figcaption>Bus and Luas stops in Dublin City (click to enlarge)</figcaption>
+                            </figure>
+                            <figure>
+                                <button type="button" class="lightbox-trigger" data-gallery="sdg11"
+                                        data-full="images/dublin-population-transport.png"
+                                        data-caption="Population distribution by small area and 500 m public transport buffers in Dublin City.">
+                                    <img src="images/dublin-population-transport.png"
+                                         alt="Choropleth map of Dublin population by small area with 500 metre public transport buffers"
+                                         width="3508" height="2480" loading="lazy" decoding="async">
+                                </button>
+                                <figcaption>Population and 500 m transport buffers (click to enlarge)</figcaption>
+                            </figure>
+                        </div>
+
+                        <p class="project-tools">Tools: ArcGIS Pro, Spatial Analysis, Cartography, ArcGIS StoryMaps</p>
+                        <div class="project-links">
+                            <a href="https://storymaps.arcgis.com/stories/7855cfb4b55c48f08c900d634db0c750"
+                               class="btn btn-small" target="_blank" rel="noopener">View StoryMap</a>
+                            <a href="GIS%20project%20reports/SDG11_Geospatial_Information_Essay.pdf"
+                               class="btn btn-small btn-outline" target="_blank" rel="noopener">Read the essay (PDF)</a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Wastewater Research -->
+                    <article class="card project-card" data-category="research">
+                        <p class="project-type">Environmental Engineering &amp; Research</p>
+                        <h3>Assessment of Ash-Derived Adsorbent Materials for Wastewater Treatment</h3>
+                        <p>
+                            Final-year research project running batch adsorption experiments
+                            with fly ash and wood ash to evaluate the reduction of ammonia
+                            and phosphate in wastewater, exploring sustainable, low-cost
+                            treatment approaches.
+                        </p>
+                        <p class="project-tools">Focus: Wastewater Treatment, Environmental Engineering</p>
+                    </article>
+
+                    <!-- Project 4: Waste plastic concrete -->
+                    <article class="card project-card" data-category="research">
+                        <p class="project-type">Construction Materials Research</p>
+                        <h3>Replacement of Aggregate by Waste Plastic Compacted Capsules in Concrete</h3>
+                        <p>
+                            Investigated partial replacement of natural aggregate with
+                            plastic-waste capsules and studied the workability and
+                            strength behaviour of the modified concrete mixes.
+                        </p>
+                        <p class="project-tools">Focus: Concrete Technology, Sustainability</p>
+                    </article>
+
+                    <!-- Project 5: BIM -->
+                    <article class="card project-card" data-category="bim">
+                        <p class="project-type">Building Information Modelling</p>
+                        <h3>BIM Modelling and Coordination</h3>
+                        <p>
+                            BIM training and coursework involving architectural,
+                            structural and MEPF modelling, documentation,
+                            clash detection and coordination.
+                        </p>
+                        <p class="project-tools">Tools: Revit, AutoCAD, Navisworks, Autodesk Construction Cloud</p>
+                    </article>
+
+                    <!-- Project 6: Published Research -->
+                    <article class="card project-card" data-category="research">
+                        <p class="project-type">Technical Research &amp; Publication</p>
+                        <h3>Fly Ash: Sources, Environmental Concerns and Engineering Applications in Geopolymer Technology &ndash; A Review</h3>
+                        <p>
+                            A review paper examining fly ash sources, its environmental
+                            concerns and its engineering applications in geopolymer
+                            technology. Published at ICRAES-2k25 (International Conference
+                            on Recent Advances in Engineering and Science).
+                        </p>
+                        <p class="project-tools">Focus: Construction Materials, Sustainability, Research</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CV Section: embedded with an iframe -->
+        <section id="cv" class="section section-alt">
+            <div class="container">
+                <h2>Curriculum Vitae</h2>
+                <p class="section-intro">
+                    View my CV below or download a PDF copy.
+                </p>
+
+                <div class="cv-frame-wrap">
+                    <iframe src="cv/Omkar_CV.pdf"
+                            title="Curriculum Vitae of Omkar Kumbharde (PDF)"
+                            class="cv-frame" loading="lazy"></iframe>
+                </div>
+
+                <p class="cv-mobile-note">
+                    PDF previews are not supported on many phones. Please use the button below.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="cv/Omkar_CV.pdf" class="btn" download>Download CV (PDF)</a>
+                    <a href="cv/Omkar_CV.pdf" class="btn btn-outline" target="_blank" rel="noopener">Open in new tab</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact call-to-action -->
+        <section id="contact" class="section contact-cta">
+            <div class="container">
+                <h2>Let's Work Together</h2>
+                <p>
+                    I am open to graduate civil engineering, GIS and BIM opportunities.
+                    Send me a message or request an interview.
+                </p>
+                <a href="contact.html" class="btn btn-light">Contact Me</a>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ===== Website Footer ===== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Copyright &copy; <span class="js-year">2026</span> Omkar Ravsaheb Kumbharde</p>
+            <ul class="footer-links">
+                <li><a href="mailto:omkar.kumbharde11@gmail.com">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/omkar-kumbharde" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Back to top button (see js/main.js) -->
+    <a href="#home" class="back-to-top" aria-label="Back to top">&uarr;</a>
+
+    <!-- Image lightbox using the HTML5 <dialog> element (see js/main.js) -->
+    <dialog class="lightbox" aria-label="Enlarged map">
+        <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+        <img src="" alt="" class="lightbox-img">
+        <div class="lightbox-footer">
+            <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous map">&larr;</button>
+            <p class="lightbox-caption"></p>
+            <button type="button" class="lightbox-nav lightbox-next" aria-label="Next map">&rarr;</button>
+        </div>
+    </dialog>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>

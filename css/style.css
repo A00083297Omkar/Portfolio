@@ -1,0 +1,1116 @@
+/* =========================================================
+   Omkar Ravsaheb Kumbharde - Portfolio stylesheet
+   ---------------------------------------------------------
+   MOBILE-FIRST: the base styles below are for phones.
+   Larger screens are added with min-width media queries:
+     - Tablet  : 768px and up
+     - Desktop : 1024px and up
+   Layout is built with CSS Grid (no framework, no template).
+   AI-assisted (prompts listed in the report).
+   ========================================================= */
+
+
+/* ---------- 1. Design tokens (CSS custom properties) ---------- */
+
+:root {
+    --navy: #142C4C;
+    --blue: #315B85;
+    --blue-light: #E3EBF4;
+    --bg: #F2F5F8;
+    --white: #FFFFFF;
+    --text: #263445;
+    --muted: #526170;
+    --error: #B3261E;
+    --success: #1E6B3A;
+
+    --radius: 8px;
+    --shadow: 0 2px 10px rgba(20, 44, 76, 0.08);
+    --shadow-hover: 0 8px 24px rgba(20, 44, 76, 0.16);
+    --header-height: 64px;
+    --font: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+
+/* ---------- 2. Base / reset ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* stops the sticky header covering section headings */
+    scroll-padding-top: calc(var(--header-height) + 12px);
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+/* Responsive images: never wider than their container */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--navy);
+    line-height: 1.25;
+}
+
+h1 { font-size: 2rem; margin: 0.3em 0; }
+h2 { font-size: 1.6rem; margin: 0 0 0.8em; }
+h3 { font-size: 1.15rem; margin: 0 0 0.5em; }
+
+a {
+    color: var(--blue);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #F2A900;
+    outline-offset: 2px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Hidden visually but still read by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    background: var(--white);
+    color: var(--navy);
+    padding: 10px 16px;
+    z-index: 100;
+    border-radius: var(--radius);
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+
+/* ---------- 3. Header and navigation ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--navy);
+    color: var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: var(--header-height);
+    gap: 20px;
+}
+
+.logo {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+}
+
+/* Hamburger button (mobile only) */
+.nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.nav-toggle-bar {
+    display: block;
+    height: 2px;
+    background-color: var(--white);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Hamburger turns into an X when the menu is open */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile menu: drops down below the header when open */
+.site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--navy);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 8px 5% 16px;
+}
+
+.site-nav.is-open {
+    display: block;
+}
+
+/* Without JavaScript the menu is always shown, so it stays usable */
+.no-js .site-nav {
+    display: block;
+    position: static;
+}
+
+.site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-nav a {
+    display: block;
+    padding: 12px 4px;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-nav a:hover,
+.site-nav a.is-active {
+    color: #9CC3EA;
+}
+
+
+/* ---------- 4. Buttons ---------- */
+
+.btn {
+    display: inline-block;
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 12px 22px;
+    min-height: 44px; /* comfortable touch target */
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    border: 2px solid var(--navy);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--blue);
+    border-color: var(--blue);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: var(--white);
+    color: var(--navy);
+}
+
+.btn-outline:hover {
+    color: var(--white);
+}
+
+.btn-light {
+    background-color: var(--white);
+    color: var(--navy);
+    border-color: var(--white);
+}
+
+.btn-light:hover {
+    background-color: var(--blue-light);
+    border-color: var(--blue-light);
+    color: var(--navy);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+
+/* ---------- 5. Hero section ---------- */
+
+.hero {
+    padding: 48px 0;
+    background: linear-gradient(135deg, var(--white) 60%, var(--blue-light));
+}
+
+/* CSS Grid: one column on mobile, photo first */
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.hero-content .profile-photo {
+    order: -1;
+}
+
+.subtitle {
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.hero-role {
+    font-size: 1.1rem;
+    color: var(--muted);
+}
+
+.profile-photo {
+    width: 100%;
+    max-width: 220px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 3px solid var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-hover);
+}
+
+.page-hero {
+    padding: 40px 0 8px;
+}
+
+
+/* ---------- 6. Sections and cards ---------- */
+
+.section {
+    padding: 48px 0;
+}
+
+.section-alt {
+    background-color: var(--white);
+}
+
+.section-intro {
+    color: var(--muted);
+    margin: -0.4em 0 24px;
+}
+
+.card {
+    background-color: var(--white);
+    padding: 22px;
+    border-radius: var(--radius);
+    border-top: 4px solid var(--blue);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section-alt .card {
+    background-color: var(--bg);
+}
+
+.card ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.card li {
+    margin-bottom: 6px;
+}
+
+.card-date {
+    color: var(--blue);
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin: 0 0 6px;
+}
+
+.card-org {
+    color: var(--blue);
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.card-wide {
+    max-width: 900px;
+}
+
+/* Work experience: cards stacked with space between */
+.experience-list {
+    display: grid;
+    gap: 20px;
+}
+
+.card-wide > p:not(.card-date):not(.card-org) {
+    margin: 0 0 6px;
+}
+
+.tick-list {
+    margin-top: 12px !important;
+}
+
+/* Grid used for skills and projects: 1 column on mobile */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+
+/* ---------- 7. About section ---------- */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.about-text p {
+    margin: 0 0 1em;
+    max-width: 70ch;
+}
+
+.quick-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0;
+}
+
+.quick-facts div {
+    background-color: var(--white);
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+}
+
+.quick-facts dt {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.quick-facts dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+
+/* ---------- 8. Education timeline ---------- */
+
+.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 22px;
+    border-left: 3px solid var(--blue-light);
+    display: grid;
+    gap: 20px;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+/* Dot on the timeline line */
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: 24px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--blue);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--blue);
+}
+
+.timeline .card p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ---------- 9. Projects ---------- */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.filter-btn {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 8px 18px;
+    min-height: 40px;
+    border: 2px solid var(--blue);
+    border-radius: 999px;
+    background-color: var(--white);
+    color: var(--blue);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.is-active {
+    background-color: var(--blue);
+    color: var(--white);
+}
+
+.project-card .project-type {
+    color: var(--blue);
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 6px;
+}
+
+.project-tools {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin: 16px 0 0;
+}
+
+/* Hidden by the project filter */
+.project-card[hidden] {
+    display: none;
+}
+
+/* Project map figures */
+.figure-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.figure-grid figure {
+    margin: 0;
+}
+
+.figure-grid figcaption {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.lightbox-trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid #D5DEE8;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: none;
+    cursor: zoom-in;
+}
+
+.lightbox-trigger img {
+    width: 100%;
+    aspect-ratio: 3508 / 2480;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.lightbox-trigger:hover img {
+    transform: scale(1.03);
+}
+
+/* Extra project details */
+.project-meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: -0.2em 0 10px;
+}
+
+.project-highlights {
+    margin: 10px 0 0 !important;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    min-height: 40px;
+    font-size: 0.9rem;
+}
+
+/* Wind farm map gallery (portrait A4 maps).
+   Mobile: final map full width, the six factor maps in 2 columns. */
+.map-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.map-gallery figure {
+    margin: 0;
+}
+
+.map-gallery .gallery-main {
+    grid-column: 1 / -1;
+}
+
+.map-gallery .lightbox-trigger img {
+    aspect-ratio: 909 / 1286;
+    object-fit: contain;
+    background-color: var(--white);
+}
+
+.map-gallery figcaption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 4px;
+    text-align: center;
+}
+
+.map-gallery .gallery-main figcaption {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+
+/* ---------- 10. Lightbox (HTML5 <dialog>) ---------- */
+
+.lightbox {
+    width: 95vw;
+    max-width: 1200px;
+    padding: 12px;
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--white);
+}
+
+.lightbox::backdrop {
+    background: rgba(10, 20, 35, 0.85);
+}
+
+.lightbox-img {
+    width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+}
+
+.lightbox-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.lightbox-caption {
+    flex: 1;
+    margin: 0 4px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.lightbox-nav {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--blue);
+    color: var(--white);
+    cursor: pointer;
+}
+
+.lightbox-nav:hover {
+    background-color: var(--navy);
+}
+
+.lightbox-nav[hidden] {
+    display: none;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.6rem;
+    line-height: 1;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--navy);
+    color: var(--white);
+    cursor: pointer;
+}
+
+
+/* ---------- 11. CV section (iframe) ---------- */
+
+/* On phones PDF iframes often do not render, so show a note instead */
+.cv-frame-wrap {
+    display: none;
+}
+
+.cv-mobile-note {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.cv-frame {
+    width: 100%;
+    height: 80vh;
+    max-height: 900px;
+    border: 1px solid #D5DEE8;
+    border-radius: var(--radius);
+    background-color: var(--white);
+}
+
+
+/* ---------- 12. Contact call-to-action ---------- */
+
+.contact-cta {
+    background-color: var(--blue);
+    color: var(--white);
+    text-align: center;
+}
+
+.contact-cta h2 {
+    color: var(--white);
+}
+
+.contact-cta p {
+    max-width: 60ch;
+    margin: 0 auto 24px;
+}
+
+
+/* ---------- 13. Contact page ---------- */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.contact-side {
+    display: grid;
+    gap: 24px;
+}
+
+.form-hint {
+    color: var(--muted);
+    margin-top: -0.6em;
+}
+
+.contact-form fieldset {
+    border: none;
+    padding: 0;
+    margin: 0 0 12px;
+}
+
+.contact-form legend {
+    font-weight: bold;
+    color: var(--navy);
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.form-row {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 14px;
+}
+
+.form-row label {
+    font-weight: 600;
+}
+
+.req {
+    color: var(--error);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    min-height: 44px;
+    border: 1px solid #A9B6C4;
+    border-radius: 6px;
+    background-color: var(--white);
+    color: var(--text);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+/* Invalid field style, added by js/contact.js */
+.contact-form .is-invalid {
+    border-color: var(--error);
+    background-color: #FDF3F2;
+}
+
+.field-help {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+.error-msg {
+    font-size: 0.85rem;
+    color: var(--error);
+    font-weight: 600;
+    margin: 0;
+}
+
+.error-msg:empty {
+    display: none;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.form-success {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-left: 4px solid var(--success);
+    background-color: #EAF5EE;
+    color: var(--success);
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0 !important;
+}
+
+.contact-list li {
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-label {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.map {
+    width: 100%;
+    height: 280px;
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    background-color: var(--blue-light);
+}
+
+
+/* ---------- 14. Footer ---------- */
+
+.site-footer {
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 24px 0;
+    text-align: center;
+}
+
+.footer-inner {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+}
+
+.footer-inner p {
+    margin: 0;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-links a {
+    color: var(--white);
+}
+
+
+/* ---------- 15. Back-to-top button ---------- */
+
+.back-to-top {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    text-decoration: none;
+    color: var(--white);
+    background-color: var(--blue);
+    border-radius: 50%;
+    box-shadow: var(--shadow-hover);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 40;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================================
+   TABLET: 768px and up
+   ========================================================= */
+@media screen and (min-width: 768px) {
+
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.9rem; }
+
+    .section {
+        padding: 64px 0;
+    }
+
+    .hero {
+        padding: 64px 0;
+    }
+
+    /* Text and photo side by side */
+    .hero-content {
+        grid-template-columns: 1.5fr 1fr;
+        gap: 40px;
+    }
+
+    .hero-content .profile-photo {
+        order: 0;
+        max-width: 260px;
+        justify-self: end;
+    }
+
+    .quick-facts {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Skills and projects: 2 columns */
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* The SDG 11 project with maps spans the full width */
+    .project-featured {
+        grid-column: 1 / -1;
+    }
+
+    .figure-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Wind farm gallery: factor maps in 3 columns */
+    .map-gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Show the embedded CV on larger screens */
+    .cv-frame-wrap {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .cv-mobile-note {
+        display: none;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr auto;
+        justify-items: stretch;
+        text-align: left;
+    }
+
+    .map {
+        height: 320px;
+    }
+}
+
+
+/* =========================================================
+   DESKTOP: 1024px and up
+   ========================================================= */
+@media screen and (min-width: 1024px) {
+
+    h1 { font-size: 2.8rem; }
+
+    /* Full horizontal navigation, no hamburger */
+    .nav-toggle {
+        display: none;
+    }
+
+    .site-nav,
+    .no-js .site-nav {
+        display: block;
+        position: static;
+        padding: 0;
+        border: none;
+        background: none;
+    }
+
+    .site-nav ul {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .site-nav a {
+        padding: 8px 12px;
+        border-bottom: none;
+        border-radius: 6px;
+    }
+
+    .site-nav a:hover,
+    .site-nav a.is-active {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .site-nav .nav-cta {
+        background-color: var(--white);
+        color: var(--navy);
+        font-weight: 600;
+        margin-left: 8px;
+    }
+
+    .site-nav .nav-cta:hover {
+        background-color: var(--blue-light);
+        color: var(--navy);
+    }
+
+    .hero {
+        padding: 90px 0;
+    }
+
+    .hero-content .profile-photo {
+        max-width: 300px;
+    }
+
+    .about-grid {
+        grid-template-columns: 2fr 1fr;
+        gap: 40px;
+    }
+
+    .quick-facts {
+        grid-template-columns: 1fr;
+        align-content: start;
+    }
+
+    /* Education timeline: three cards side by side */
+    .timeline {
+        grid-template-columns: repeat(3, 1fr);
+        border-left: none;
+        border-top: 3px solid var(--blue-light);
+        padding: 28px 0 0;
+    }
+
+    .timeline-item::before {
+        left: 22px;
+        top: -40px;
+    }
+
+    /* Hover lift effect on cards (desktop pointer only) */
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .contact-layout {
+        grid-template-columns: 3fr 2fr;
+        gap: 32px;
+    }
+
+    /* Wind farm gallery: large final map on the left,
+       six factor maps in a 3 x 2 grid on the right */
+    .map-gallery {
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+        align-items: start;
+    }
+
+    .map-gallery .gallery-main {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+}
+
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
