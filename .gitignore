@@ -5,3 +5,6 @@ Reference Document/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# R session leftovers
+.Rhistory
